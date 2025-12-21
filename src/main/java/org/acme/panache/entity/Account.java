@@ -18,7 +18,7 @@ public class Account {
   public String accountNumber;
 
   @Column(nullable = false)
-  public Long customerId;
+  public String customerId;
 
   @DecimalMin(value = "0.0", message = "El saldo no puede ser negativo")
   public BigDecimal balance;
@@ -26,6 +26,6 @@ public class Account {
   @Enumerated(EnumType.STRING)
   public AccountType type; // CHECKING, SAVINGS
 
-  @Column(nullable = false)
-  public String status; // ACTIVE, INACTIVE, FROZEN
+  @Enumerated(EnumType.STRING)
+  public AccountStatus status; // ACTIVE, INACTIVE, FROZEN
 }

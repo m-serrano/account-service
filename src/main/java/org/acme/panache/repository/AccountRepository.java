@@ -16,7 +16,7 @@ public class AccountRepository implements PanacheRepository<Account> {
   }
 
   // RF2: Listar cuentas de un cliente
-  public List<Account> findByCustomerId(Long customerId) {
+  public List<Account> findByCustomerId(String customerId) {
     return list("customerId", customerId);
   }
 }
