@@ -1,9 +1,12 @@
 package org.acme.panache.events.dto;
 
+import jakarta.validation.constraints.Email;
+
 import java.math.BigDecimal;
 
 public class TransactionEvent {
   public String transactionId; // ID único requerido por RF3
+  public String sourceEmail;
   public String sourceAccountNumber;
   public String targetAccountNumber;
   public BigDecimal amount;

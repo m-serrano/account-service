@@ -1,5 +1,6 @@
 package org.acme.panache.controller;
 
+import io.quarkus.security.Authenticated;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
@@ -19,6 +20,7 @@ public class AccountResource {
 
   @GET
   @Path("{number}")
+  @Authenticated
   public Account getSingle(@PathParam("number") String accountNumber) {
     Optional<Account> entity = service.getAccountByNumber(accountNumber);
     if (entity.isEmpty()) {
@@ -29,6 +31,7 @@ public class AccountResource {
 
   @GET
   @Path("customer/{id}")
+  @Authenticated
   public List<Account> getByCustomerId(@PathParam("id") String customerId) {
     List<Account> entities = service.getAccountByCustomerId(customerId);
     if (entities.isEmpty()) {

@@ -2,6 +2,7 @@ package org.acme.panache.restclient;
 
 
 import jakarta.ws.rs.GET;
+import jakarta.ws.rs.HeaderParam;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
 import org.acme.panache.dto.CustomerDto;
@@ -14,5 +15,6 @@ public interface CustomerClient {
 
   @GET
   @Path("/{id}")
-  CustomerDto getCustomerById(@PathParam("id") String id);
+  CustomerDto getCustomerById(@PathParam("id") String id,
+                              @HeaderParam("Authorization") String tokenBearer);
 }

@@ -34,7 +34,6 @@ public class TransactionConsumer {
   public void processTransaction(TransactionEvent event) {
     boolean successfullResult = true;
     try {
-      this.validateAccountNumbers(event);
       var sourceAccountOptional = this.accountService.getAccountByNumber(event.sourceAccountNumber);
       var targetAccountOptional = this.accountService.getAccountByNumber(event.targetAccountNumber);
       if (sourceAccountOptional.isPresent()
@@ -44,8 +43,8 @@ public class TransactionConsumer {
         var targetAccount = targetAccountOptional.get();
         this.validateTransactionAmount(event, sourceAccount);
 
-        this.validateClient(sourceAccount);
-        this.validateClient(targetAccount);
+        this.validateAccountCustomer(sourceAccount, event.sourceEmail);
+        this.validateAccountCustomer(targetAccount, event.sourceEmail);
         this.validateAccountStatus(sourceAccount);
         this.validateAccountStatus(targetAccount);
         sourceAccount.balance = sourceAccount.balance.subtract(event.amount);
@@ -57,15 +56,9 @@ public class TransactionConsumer {
     eventEmitter.send(new TransactionResultEvent(event.transactionId, successfullResult));
   }
 
-  private void validateClient(Account account) {
-    if (!this.customerService.isCustomerValid(account.customerId)) {
-      throw new IllegalStateException("Invalid customer");
-    }
-  }
-
-  private void validateAccountNumbers(TransactionEvent event) {
-    if (event.sourceAccountNumber.equalsIgnoreCase(event.targetAccountNumber)) {
-      throw new IllegalStateException("Target account number must be different from origin account");
+  private void validateAccountCustomer(Account account, String sourceClientEmail) {
+    if (!this.customerService.isValidCustomer(account.customerId, sourceClientEmail)) {
+      throw new IllegalStateException("Invalid account's customer");
     }
   }
 

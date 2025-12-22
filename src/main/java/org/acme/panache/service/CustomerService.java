@@ -1,6 +1,6 @@
 package org.acme.panache.service;
 
-import io.smallrye.mutiny.Uni;
+import io.smallrye.jwt.build.Jwt;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import org.acme.panache.dto.CustomerDto;
@@ -11,6 +11,8 @@ import org.eclipse.microprofile.rest.client.inject.RestClient;
 @ApplicationScoped
 public class CustomerService {
 
+  private final String jwtIssuer = "https://mserrano.corp.com/auth";
+
   @Inject
   @RestClient
   CustomerClient customerClient;
@@ -20,8 +22,15 @@ public class CustomerService {
         .onItem().transform(customer -> CustomerStatus.ACTIVE.equals(customer.status))
         .onFailure().recoverWithItem(false);
   }*/
-  public Boolean isCustomerValid(String customerId) {
-    CustomerDto customer = customerClient.getCustomerById(customerId);
+  public Boolean isValidCustomer(String customerId, String sourceClientEmail) {
+    CustomerDto customer = customerClient.getCustomerById(customerId, "Bearer " + createJwtToken(sourceClientEmail));
     return CustomerStatus.ACTIVE.equals(customer.status);
+  }
+
+  private String createJwtToken(String sourceClientEmail){
+    return    Jwt.issuer(jwtIssuer)
+        .upn(sourceClientEmail)
+        .expiresIn(3600)
+        .sign();
   }
 }
