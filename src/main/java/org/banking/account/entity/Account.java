@@ -24,8 +24,8 @@ public class Account {
   public BigDecimal balance;
 
   @Enumerated(EnumType.STRING)
-  public AccountType type; // CHECKING, SAVINGS
+  public AccountType type;
 
   @Enumerated(EnumType.STRING)
-  public AccountStatus status; // ACTIVE, INACTIVE, FROZEN
+  public AccountStatus status;
 }

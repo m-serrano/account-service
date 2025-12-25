@@ -13,7 +13,7 @@ import java.util.Optional;
 @Path("/account")
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
-public class AccountResource {
+public class AccountController {
 
   @Inject
   AccountService service;
