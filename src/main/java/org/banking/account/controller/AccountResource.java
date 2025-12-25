@@ -1,11 +1,11 @@
-package org.acme.panache.controller;
+package org.banking.account.controller;
 
 import io.quarkus.security.Authenticated;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
-import org.acme.panache.entity.Account;
-import org.acme.panache.service.AccountService;
+import org.banking.account.entity.Account;
+import org.banking.account.service.AccountService;
 
 import java.util.List;
 import java.util.Optional;

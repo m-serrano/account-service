@@ -1,4 +1,4 @@
-package org.acme.panache.events.dto;
+package org.banking.account.events.dto;
 
 import jakarta.validation.constraints.Email;
 

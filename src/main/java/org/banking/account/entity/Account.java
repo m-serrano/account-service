@@ -1,4 +1,4 @@
-package org.acme.panache.entity;
+package org.banking.account.entity;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.DecimalMin;

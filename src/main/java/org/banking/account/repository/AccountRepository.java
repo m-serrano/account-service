@@ -1,8 +1,8 @@
-package org.acme.panache.repository;
+package org.banking.account.repository;
 
 import io.quarkus.hibernate.orm.panache.PanacheRepository;
 import jakarta.enterprise.context.ApplicationScoped;
-import org.acme.panache.entity.Account;
+import org.banking.account.entity.Account;
 
 import java.util.List;
 import java.util.Optional;

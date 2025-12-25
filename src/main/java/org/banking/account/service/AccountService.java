@@ -1,9 +1,9 @@
-package org.acme.panache.service;
+package org.banking.account.service;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
-import org.acme.panache.entity.Account;
-import org.acme.panache.repository.AccountRepository;
+import org.banking.account.entity.Account;
+import org.banking.account.repository.AccountRepository;
 
 import java.util.List;
 import java.util.Optional;

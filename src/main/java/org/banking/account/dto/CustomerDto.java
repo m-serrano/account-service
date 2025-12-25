@@ -1,4 +1,4 @@
-package org.acme.panache.dto;
+package org.banking.account.dto;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 

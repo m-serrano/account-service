@@ -1,15 +1,15 @@
-package org.acme.panache.events;
+package org.banking.account.events;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 
-import org.acme.panache.entity.Account;
-import org.acme.panache.entity.AccountStatus;
-import org.acme.panache.events.dto.TransactionEvent;
-import org.acme.panache.events.dto.TransactionResultEvent;
-import org.acme.panache.service.AccountService;
-import org.acme.panache.service.CustomerService;
+import org.banking.account.entity.Account;
+import org.banking.account.entity.AccountStatus;
+import org.banking.account.events.dto.TransactionEvent;
+import org.banking.account.events.dto.TransactionResultEvent;
+import org.banking.account.service.AccountService;
+import org.banking.account.service.CustomerService;
 import org.eclipse.microprofile.reactive.messaging.Channel;
 import org.eclipse.microprofile.reactive.messaging.Emitter;
 import org.eclipse.microprofile.reactive.messaging.Incoming;

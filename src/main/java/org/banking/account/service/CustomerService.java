@@ -1,11 +1,11 @@
-package org.acme.panache.service;
+package org.banking.account.service;
 
 import io.smallrye.jwt.build.Jwt;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
-import org.acme.panache.dto.CustomerDto;
-import org.acme.panache.dto.CustomerStatus;
-import org.acme.panache.restclient.CustomerClient;
+import org.banking.account.dto.CustomerDto;
+import org.banking.account.dto.CustomerStatus;
+import org.banking.account.restclient.CustomerClient;
 import org.eclipse.microprofile.rest.client.inject.RestClient;
 
 @ApplicationScoped
